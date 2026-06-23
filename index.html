@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HFlow — Harmony & Flow Notes</title>
+    <style>
+        :root {
+            --bg-space: linear-gradient(135deg, #0d0b21 0%, #161233 50%, #25134a 100%);
+            --accent-neon: #a04ef6;
+            --accent-cyan: #00f2fe;
+            --text-light: #ffffff;
+            --text-dark: #2d3748;
+            --card-glass: rgba(255, 255, 255, 0.07);
+            --card-light: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-space);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(13, 11, 33, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo img {
+            width: 35px;
+            height: 35px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .hero {
+            padding: 160px 8% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(160, 78, 246, 0.2);
+            border: 1px solid var(--accent-neon);
+            border-radius: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--accent-cyan);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #b0b5c6;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-neon), #7928ca);
+            color: white;
+            box-shadow: 0 4px 15px rgba(160, 78, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(160, 78, 246, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 25px rgba(0, 242, 254, 0.15);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-cyan);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Интерактивный блок модулей */
+        .features-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.05);
+            color: #b0b5c6;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--accent-neon);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .tab-content.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-text {
+            flex: 1;
+        }
+
+        .tab-text h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--accent-cyan);
+        }
+
+        .tab-text p {
+            color: #b0b5c6;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .tab-view {
+            flex: 1.5;
+            background: var(--card-light);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .tab-view img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* Техническая таблица */
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: var(--card-glass);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .tech-table th, .tech-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tech-table th {
+            background: rgba(160, 78, 246, 0.2);
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .tech-table tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* Команда */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, min-mix(280px, 1fr));
+            gap: 40px;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: var(--card-glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--accent-neon);
+        }
+
+        .team-card h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .team-role {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .team-desc {
+            color: #b0b5c6;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #090718;
+            padding: 40px 8%;
+            text-align: center;
+            color: #636b81;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 968px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 120px; }
+            .btn-group { justify-content: center; }
+            .tab-content { flex-direction: column; }
+            header nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="ИКОНКА.png" alt="HFlow Logo">
+            Harmony&Flow Notes
+        </div>
+        <nav>
+            <a href="#about">О проекте</a>
+            <a href="#modules">Модули</a>
+            <a href="#tech">Архитектура</a>
+            <a href="#team">Команда</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <span class="hero-tag">Разработка программных приложений</span>
+            <h1>Найдите гармонию в учебе и фокус в задачах</h1>
+            <p>HFlow (Harmony & Flow Notes) — это персональная локальная экосистема для студентов и разработчиков. Объединяет управление знаниями, умный трекер задач, систему интервальных повторений и фокус-сессии с глубокой аналитикой вашего ментального состояния.</p>
+            <div class="btn-group">
+                <a href="https://drive.google.com/file/d/1PereNu_eScGLnwmwiaQ8h8zz4QzVoIti/view?usp=drive_link" target="_blank" class="btn btn-primary">Скачать версию для Windows (.EXE)</a>
+                <a href="https://github.com/AngelicaAcosta220604/Harmony_Flow_Notes" target="_blank" class="btn btn-secondary">Исходный код на GitHub</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="Главный экран.png" alt="HFlow Главный Экран">
+        </div>
+    </section>
+
+    <section class="section" id="modules">
+        <h2 class="section-title">Интерфейс и Функциональные Модули</h2>
+        
+        <div class="features-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'notes')">База знаний</button>
+                <button class="tab-btn" onclick="openTab(event, 'timer')">Таймер Фокуса</button>
+                <button class="tab-btn" onclick="openTab(event, 'tasks')">Менеджер Задач</button>
+                <button class="tab-btn" onclick="openTab(event, 'cards')">Карточки</button>
+
+            </div>
+
+            <div id="notes" class="tab-content active">
+                <div class="tab-text">
+                    <h3>Модуль заметок и тем</h3>
+                    <p>Древовидная организация папок и учебных тем позволяет структурировать лекции, документацию и личные идеи без хаоса. Встроенный текстовый редактор поддерживает быстрое форматирование и связывание материалов.</p>
+                </div>
+                <div class="tab-view">
+                    <img src="Модуль заметок и тем.png" alt="Заметки HFlow">
+                </div>
+            </div>
+
+            <div id="timer" class="tab-content">
+                <div class="tab-text">
+                    <h3>Фокус-сессии</h3>
+                    <p>Продвинутый таймер концентрации (на базе техники Помодоро). Во время работы вы можете управлять фоновыми звуками среды и фиксировать срезы своего состояния (уровень энергии, интереса и усталости) прямо во время сессии.</p>
+                </div>
+                <div class="tab-view">
+                    <img src="Модуль таймера.png" alt="Таймер HFlow">
+                </div>
+            </div>
+
+            <div id="tasks" class="tab-content">
+                <div class="tab-text">
+                    <h3>Умный список задач</h3>
+                    <p>Гибкий планировщик с фильтрацией по статусам выполнения, темам и временным периодам. Устанавливайте дедлайны и контролируйте хвосты по учебе до того, как они станут критическими.</p>
+                </div>
+                <div class="tab-view">
+                    <img src="Модуль задач.png" alt="Задачи HFlow">
+                </div>
+            </div>
+
+            <div id="cards" class="tab-content">
+                <div class="tab-text">
+                    <h3>Интервальные повторения</h3>
+                    <p>Интерактивные флеш-карточки для эффективной подготовки к зачетам, экзаменам или техническим собеседованиям. Группируйте карточки по темам и отслеживайте процент успешного запоминания терминов.</p>
+                </div>
+                <div class="tab-view">
+                    <img src="Модуль карточек.png" alt="Карточки HFlow">
+                </div>
+            </div>
+
+            <div id="analytics" class="tab-content">
+                <div class="tab-text">
+                    <h3>Умная аналитика продуктивности</h3>
+                    <p>Сердце приложения HFlow. На основе ваших срезов во время таймера система строит наглядные графики изменения фокуса, энергии и выгорания, выявляет ваши пиковые часы продуктивности и дает научно обоснованные рекомендации.</p>
+                </div>
+                <div class="tab-view">
+                    <img src="Модуль аналитики.png" alt="Аналитика HFlow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="tech">
+        <h2 class="section-title">Архитектура и Стек технологий</h2>
+        <table class="tech-table">
+            <thead>
+                <tr>
+                    <th>Компонент</th>
+                    <th>Технологическое решение</th>
+                    <th>Роль в проекте</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Основной язык</b></td>
+                    <td>Python 3.x</td>
+                    <td>Обеспечивает гибкость разработки и интеграцию математических модулей.</td>
+                </tr>
+                <tr>
+                    <td><b>Графический интерфейс</b></td>
+                    <td>PySide6 (Qt for Python) + QSS</td>
+                    <td>Создание быстрого, современного и кроссплатформенного десктопного UI.</td>
+                </tr>
+                <tr>
+                    <td><b>База данных</b></td>
+                    <td>SQLite3</td>
+                    <td>Надежное локальное хранение данных пользователя без необходимости интернет-соединения.</td>
+                </tr>
+                <tr>
+                    <td><b>Визуализация данных</b></td>
+                    <td>Matplotlib</td>
+                    <td>Динамическое построение графиков концентрации и аналитических диаграмм.</td>
+                </tr>
+                <tr>
+                    <td><b>Паттерны кода</b></td>
+                    <td>MVC, Event Bus, Dependency Injection</td>
+                    <td>Обеспечивают слабую связанность модулей, масштабируемость и легкое тестирование кода.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section" id="team">
+        <h2 class="section-title">Команда разработчиков</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="Водян Анжелика Сергеевна.jpeg" alt="Водян Анжелика Сергеевна" class="team-img">
+                <h3>Водян Анжелика Сергеевна</h3>
+                <div class="team-role">Идеолог • Маркетолог • Программист</div>
+                <p class="team-desc">Разработка концепции продукта, проектирование бизнес-логики, UI/UX позиционирование, маркетинг проекта и написание модулей приложения.</p>
+            </div>
+            <div class="team-card">
+                <img src="Пеннер Дарья Дмитриевна.jpeg" alt="Пеннер Дарья Дмитриевна" class="team-img">
+                <h3>Пеннер Дарья Дмитриевна</h3>
+                <div class="team-role">Технический специалист • Программист</div>
+                <p class="team-desc">Архитектура базы данных, реализация модульной структуры приложения (MVC/Event Bus), интеграция графиков и сборка стабильного релиза.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Разработка приложения HFlow. Создано на основе учебно-практического руководства (г. Омск).</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
